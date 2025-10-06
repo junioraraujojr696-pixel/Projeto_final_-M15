@@ -1,0 +1,49 @@
+NORMALIZAÇÃO - AGÊNCIA DE VIAGENS
+=================================
+
+1ª FORMA NORMAL (1FN)
+---------------------
+Tabelas identificadas:
+- Clientes
+- Destinos  
+- Voos
+- Hoteis
+- Reservas
+
+Todas as tabelas respeitam a 1FN:
+- Valores atómicos
+- Sem grupos repetitivos
+- Chaves primárias definidas
+
+2ª FORMA NORMAL (2FN)
+---------------------
+Verificação de dependências funcionais:
+
+Clientes: idCliente → nome, nif, email, telefone, morada ✓
+Destinos: idDestino → nome, pais, precoBase ✓
+Voos: idVoo → companhia, origem, destino, dataVoo, precoVoo ✓
+Hoteis: idHotel → nome, cidade, estrelas, precoNoite ✓
+Reservas: idReserva → dataReserva, idCliente, idDestino, idVoo, idHotel ✓
+
+Todas as tabelas já estão na 2FN.
+
+3ª FORMA NORMAL (3FN)
+---------------------
+Eliminação de dependências transitivas:
+
+Problemas identificados:
+1. Voos: companhia → pais (dependência transitiva)
+2. Hoteis: cidade → pais (dependência transitiva)
+
+Esquema final na 3FN:
+- Clientes (idCliente, nome, nif, email, telefone, morada)
+- Companhias (idCompanhia, nomeCompanhia, pais)
+- Voos (idVoo, idCompanhia, origem, destino, dataVoo, precoVoo)
+- Cidades (idCidade, nomeCidade, pais)
+- Hoteis (idHotel, nome, idCidade, estrelas, precoNoite)
+- Destinos (idDestino, nome, idCidade, precoBase)
+- Reservas (idReserva, dataReserva, idCliente, idDestino, idVoo, idHotel)
+
+EVOLUÇÃO DA NORMALIZAÇÃO:
+1FN → 2FN → 3FN
+(5 tabelas) → (5 tabelas) → (7 tabelas)

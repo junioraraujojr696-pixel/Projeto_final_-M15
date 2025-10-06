@@ -1,0 +1,27 @@
+NORMALIZAÇÃO - AGÊNCIA DE VIAGENS
+=================================
+
+1FN - TABELAS INICIAIS:
+Clientes (idCliente, nome, nif, email, telefone, morada)
+Destinos (idDestino, nome, pais, precoBase) 
+Voos (idVoo, companhia, origem, destino, dataVoo, precoVoo)
+Hoteis (idHotel, nome, cidade, estrelas, precoNoite)
+Reservas (idReserva, dataReserva, idCliente, idDestino, idVoo, idHotel)
+
+2FN - TABELAS:
+Clientes (idCliente, nome, nif, email, telefone, morada)
+Destinos (idDestino, nome, pais, precoBase)
+Voos (idVoo, companhia, origem, destino, dataVoo, precoVoo) 
+Hoteis (idHotel, nome, cidade, estrelas, precoNoite)
+Reservas (idReserva, dataReserva, idCliente, idDestino, idVoo, idHotel)
+
+3FN - TABELAS FINAIS:
+Clientes (idCliente, nome, nif, email, telefone, morada)
+Companhias (idCompanhia, nomeCompanhia, pais)
+Voos (idVoo, idCompanhia, origem, destino, dataVoo, precoVoo)
+Cidades (idCidade, nomeCidade, pais)
+Hoteis (idHotel, nome, idCidade, estrelas, precoNoite)
+Destinos (idDestino, nome, idCidade, precoBase)
+Reservas (idReserva, dataReserva, idCliente, idDestino, idVoo, idHotel)
+
+EVOLUÇÃO: 5 tabelas → 5 tabelas → 7 tabelas
